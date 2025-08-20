@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>每天定时打开网站</title>
+  <style>
+    body { font-family:"Segoe UI", Roboto, sans-serif; padding:16px; width:380px; background:#f9f9f9; color:#333; }
+    h3, h4 { margin:0 0 12px 0; font-weight:600; color:#1976d2; display:flex; justify-content:space-between; align-items:center; }
+
+    /* 表单输入 */
+    label { display:block; margin-bottom:4px; font-weight:500; font-size:13px; color:#555; }
+    input, select, button { padding:8px 10px; box-sizing:border-box; font-size:13px; border-radius:6px; border:1px solid #ccc; outline:none; }
+    input:focus, select:focus { border-color:#1976d2; box-shadow:0 0 0 2px rgba(25,118,210,0.2); }
+    .time-picker { display:flex; align-items:center; gap:4px; }
+    .time-picker select { flex:1; }
+
+    /* 按钮 */
+    button { cursor:pointer; transition: all 0.2s; font-weight:500; }
+    #add { background-color:#1976d2; color:#fff; border:none; width:100%; margin-top:8px; }
+    #add:hover { background-color:#115293; }
+    #clearAll { background:#e0e0e0; color:#333; border:none; width:100%; margin-top:8px; }
+    #clearAll:hover { background:#cfcfcf; }
+
+    /* 分隔线 */
+    .divider { border-top:1px solid #ddd; margin:12px 0; }
+
+    /* 任务列表 */
+    ul { list-style:none; padding:0; margin:0; }
+    .task-item { padding:12px; margin-bottom:8px; border-radius:8px; background:#fff; box-shadow:0 1px 4px rgba(0,0,0,0.08); }
+    .task-row { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .task-left { display:flex; align-items:center; gap:12px; flex:1; }
+    .task-name {
+      font-weight:600; font-size:14px; color:#333;
+      max-width:120px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    }
+    .task-time { color:#777; font-size:12px; }
+    .task-url { color:#555; font-size:11px; margin-top:6px; word-break:break-all; }
+
+    /* switch */
+    .switch { position:relative; display:inline-block; width:30px; height:18px; }
+    .switch input { opacity:0; width:0; height:0; }
+    .slider { position:absolute; cursor:pointer; top:0; left:0; right:0; bottom:0; background-color:#ccc; transition:0.3s; border-radius:18px; }
+    .slider:before { position:absolute; content:""; height:14px; width:14px; left:2px; top:2px; background:white; transition:0.3s; border-radius:50%; }
+    .switch input:checked + .slider { background:#1976d2; }
+    .switch input:checked + .slider:before { transform:translateX(12px); }
+
+    /* 删除按钮 */
+    .icon-btn { background:transparent; border:none; padding:4px; cursor:pointer; color:#888; transition: color 0.2s; }
+    .icon-btn:hover { color:#e53935; }
+    .trash-icon { width:18px; height:18px; vertical-align:middle; }
+
+    /* 消息提示 */
+    #msg { font-size:12px; color:#388e3c; }
+
+    /* 表单容器 */
+    .form-group { display:flex; flex-direction:column; gap:4px; margin-bottom:8px; }
+    .form-row { display:flex; align-items:flex-end; gap:8px; }
+    .form-row > div { flex:1; }
+  </style>
+</head>
+<body>
+  <h3>每天定时打开网站</h3>
+  <div class="form-group">
+    <label for="name">任务名称</label>
+    <input id="name" placeholder="例如：每日打卡" />
+  </div>
+
+  <div class="form-row">
+    <div>
+      <label for="url">网站地址</label>
+      <input id="url" placeholder="https://example.com" />
+    </div>
+    <div>
+      <label>时间</label>
+      <div class="time-picker">
+        <select id="hour"></select>
+        <span>:</span>
+        <select id="minute"></select>
+      </div>
+    </div>
+  </div>
+
+  <button id="add">添加任务</button>
+
+  <!-- 分隔线 -->
+  <div class="divider"></div>
+
+  <h4>任务列表 <span id="msg"></span></h4>
+  <ul id="taskList"></ul>
+
+  <!-- 全部清除按钮放在任务列表下方 -->
+  <button id="clearAll">全部清除</button>
+
+  <script src="popup.js"></script>
+</body>
+</html>

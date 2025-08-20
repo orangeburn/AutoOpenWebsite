@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Auto Open Website Multi-Tab (通知版)",
+  "version": "1.3",
+  "description": "每天固定时间提醒打开目标网站",
+  "permissions": ["alarms", "tabs", "storage", "notifications"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  }
+  ,
+  "icons": {
+  "16": "通知.png",
+  "32": "通知.png",
+  "48": "通知.png",
+  "128": "通知.png"
+  }
+}
