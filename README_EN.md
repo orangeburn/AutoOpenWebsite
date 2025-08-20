@@ -1,3 +1,5 @@
+[中文版](README.md)
+
 # Auto Open Website Daily (Chrome Extension)
 
 This is a Chrome extension that allows you to automatically open one or more websites at a specified time every day.  
@@ -9,8 +11,7 @@ Perfect for daily check-ins, reminders, study schedules, or workflow automation.
 - 🧹 Clear all tasks with one click  
 - ✏️ Custom task name, website URL, and time  
 - 🎛️ Toggle switches and delete buttons for each task  
-- 🔗 Long URLs are shortened, with full URL shown on hover  
-- 🌐 Bilingual README (Chinese & English)  
+- 🔗 Long URLs are shortened, with full URL shown on hover   
 
 ## Installation
 1. Download or clone the repository:
